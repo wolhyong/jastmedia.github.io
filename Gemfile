@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 # Cloudflare Pages 빌드(및 로컬 미리보기)용 Jekyll 구성입니다.
 # GitHub Pages 레거시 빌드는 사용하지 않습니다(Cloudflare Pages 전용).
-gem "jekyll", "~> 4.3"
+gem "jekyll", "~> 4.3.0"
 
 group :jekyll_plugins do
   gem "jekyll-seo-tag"
