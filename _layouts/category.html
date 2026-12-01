@@ -15,7 +15,7 @@ layout: default
       <span class="breadcrumb__sep" aria-hidden="true">/</span>
       <span aria-current="page">{{ _catmeta.name }}</span>
     </nav>
-    <p class="section-hero__no">SECTION {{ _catmeta.no }}</p>
+    <p class="section-hero__no">SECTION {{ _catmeta.num }}</p>
     <h1 class="section-hero__title">{{ _catmeta.name }}</h1>
     <p class="section-hero__headline">{{ _catmeta.headline }}</p>
     <p class="section-hero__desc">{{ page.description | default: _catmeta.desc }}</p>
@@ -48,7 +48,7 @@ layout: default
           {%- if cat.slug != _cat %}
           <li>
             <a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
-              <span class="section-cross__no">{{ cat.no }}</span>
+              <span class="section-cross__no">{{ cat.num }}</span>
               <span class="section-cross__name">{{ cat.name }}</span>
               <span class="section-cross__headline">{{ cat.headline }}</span>
             </a>

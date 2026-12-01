@@ -84,6 +84,7 @@ ul, ol { padding: 0; }
   box-shadow: 0 6px 18px -8px rgba(0,0,0,.5);
 }
 .to-top:hover { background: var(--red); }
+.to-top[hidden] { display: none; }
 
 /* 3. Top bar --------------------------------------------------------------- */
 .topbar {
@@ -1023,6 +1024,13 @@ ul, ol { padding: 0; }
   .masthead__tagline { font-size: .7rem; letter-spacing: .1em; }
 
   .nav-bar__inner { justify-content: flex-start; min-height: 50px; }
+  .nav-bar__edition {
+    display: block;
+    position: absolute;
+    right: 0;
+    font-size: .58rem;
+    letter-spacing: .12em;
+  }
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: fixed;

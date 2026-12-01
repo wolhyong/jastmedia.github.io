@@ -104,7 +104,7 @@ body_class: "home"
       {%- for cat in site.data.categories %}
       {%- assign _posts = site.categories[cat.slug] -%}
       <section class="sec-card sec-card--{{ cat.slug }}">
-        <p class="sec-card__no">{{ cat.no }}</p>
+        <p class="sec-card__no">{{ cat.num }}</p>
         <h3 class="sec-card__name"><a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></h3>
         <p class="sec-card__headline">{{ cat.headline }}</p>
         <p class="sec-card__desc">{{ cat.desc }}</p>

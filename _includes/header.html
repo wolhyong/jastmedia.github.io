@@ -39,7 +39,7 @@
         {%- for cat in site.data.categories %}
         <li>
           <a class="site-nav__link{% if page.url contains cat.slug %} is-current{% endif %}" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
-            <span class="site-nav__no" aria-hidden="true">{{ cat.no }}</span>{{ cat.name }}
+            <span class="site-nav__no" aria-hidden="true">{{ cat.num }}</span>{{ cat.name }}
           </a>
         </li>
         {%- endfor %}
