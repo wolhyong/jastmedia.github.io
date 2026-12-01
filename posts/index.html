@@ -1,0 +1,51 @@
+---
+layout: default
+title: "전체 기사"
+description: "자스트미디어가 발행한 전체 기사 아카이브입니다. 정책·제도 브리핑, 채용·산업 동향, 진학·교육 뉴스, 커리어 리포트를 한 곳에서 확인하세요."
+permalink: /posts/
+body_class: "archive-page"
+---
+<section class="page-head page-head--archive">
+  <div class="wrapper page-head__inner">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="{{ '/' | relative_url }}">홈</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">전체 기사</span>
+    </nav>
+    <p class="page-head__eyebrow">ARCHIVE</p>
+    <h1 class="page-head__title">전체 기사</h1>
+    <p class="page-head__dek">발행한 기사를 최신순으로 모았습니다. 섹션별로 보려면 상단 메뉴에서 섹션을 선택하세요.</p>
+    <p class="page-head__count">총 {{ site.posts.size }}편</p>
+  </div>
+</section>
+
+<section class="archive">
+  <div class="wrapper">
+    {%- assign _years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {%- for year in _years %}
+    <section class="archive-year">
+      <h2 class="archive-year__title">{{ year.name }}년</h2>
+      <ol class="archive-list">
+        {%- for post in year.items %}
+          {% include post-row.html post=post %}
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+
+    <nav class="section-cross" aria-label="섹션">
+      <p class="section-cross__title">섹션으로 찾기</p>
+      <ul class="section-cross__list">
+        {%- for cat in site.data.categories %}
+        <li>
+          <a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+            <span class="section-cross__no">{{ cat.no }}</span>
+            <span class="section-cross__name">{{ cat.name }}</span>
+            <span class="section-cross__headline">{{ cat.headline }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>

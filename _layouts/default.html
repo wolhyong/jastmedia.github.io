@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko-KR' }}">
+<head>
+{%- include head.html -%}
+</head>
+<body class="layout-{{ page.layout | default: 'page' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+<a class="skip-link" href="#main">본문 바로가기</a>
+{%- if page.layout == "post" %}
+<div class="progress-bar" data-progress-bar aria-hidden="true"></div>
+{%- endif %}
+{%- include header.html -%}
+<main id="main" class="site-main">
+{{ content }}
+</main>
+{%- include footer.html -%}
+
+<button class="to-top" type="button" data-to-top aria-label="맨 위로" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11.5l6-6 6 6"/></svg>
+</button>
+
+<script src="{{ '/assets/js/main.js' | relative_url }}?v=1" defer></script>
+</body>
+</html>

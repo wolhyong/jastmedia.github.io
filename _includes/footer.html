@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="wrapper site-footer__top">
+    <div class="site-footer__brand">
+      <p class="site-footer__wordmark">JAST MEDIA</p>
+      <p class="site-footer__name">{{ site.title }}</p>
+      <p class="site-footer__desc">{{ site.tagline }}.<br>공식 자료를 기준으로 진로와 일의 변화를 정리합니다.</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="섹션">
+      <p class="site-footer__title">섹션</p>
+      <ul>
+        {%- for cat in site.data.categories %}
+        <li><a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="사이트 안내">
+      <p class="site-footer__title">안내</p>
+      <ul>
+        <li><a href="{{ '/about/' | relative_url }}">자스트미디어 소개</a></li>
+        <li><a href="{{ '/posts/' | relative_url }}">전체 기사</a></li>
+        <li><a href="{{ '/disclaimer/' | relative_url }}">편집 원칙 및 이용안내</a></li>
+        <li><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__sister">
+      <p class="site-footer__title">자매 사이트</p>
+      <p class="site-footer__sister-text">진로 상담이 필요하다면, 자스트 진로상담에서 이어서 안내합니다.</p>
+      <a class="btn btn--line btn--sm" href="{{ site.sister_url }}" target="_blank" rel="noopener">
+        <span>{{ site.sister_name }}</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrapper site-footer__bottom">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
+    <p class="site-footer__notice">본 사이트의 기사는 공개된 공식 자료를 정리한 정보 제공 목적의 글이며, 개별 상황에 대한 법률·행정·취업 보장이 아닙니다. 신청·지원 전에는 반드시 해당 기관의 최신 공고를 확인하세요.</p>
+  </div>
+</footer>

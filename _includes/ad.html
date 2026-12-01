@@ -1,0 +1,18 @@
+{%- comment -%}
+  AdSense 슬롯 — site.adsense_client 와 해당 슬롯 ID 가 모두 있을 때만 출력합니다.
+  비어 있으면 마크업 자체를 만들지 않아 레이아웃·여백이 생기지 않습니다(CLS 방지).
+{%- endcomment -%}
+{%- assign _slot_key = include.slot -%}
+{%- assign _slot_id = site.adsense_slots[_slot_key] -%}
+{%- if site.adsense_client and site.adsense_client != "" and _slot_id and _slot_id != "" -%}
+<aside class="ad-slot ad-slot--{{ _slot_key }}" aria-label="광고">
+  <span class="ad-slot__label">광고</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="{{ site.adsense_client }}"
+       data-ad-slot="{{ _slot_id }}"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+{%- endif -%}

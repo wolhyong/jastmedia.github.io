@@ -1,0 +1,10 @@
+{%- if page.keypoints and page.keypoints.size > 0 -%}
+<section class="keypoints" aria-label="핵심 요약">
+  <h2 class="keypoints__title">한눈에 보는 핵심</h2>
+  <ul class="keypoints__list">
+    {%- for point in page.keypoints %}
+    <li>{{ point }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

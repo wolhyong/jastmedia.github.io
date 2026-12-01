@@ -1,0 +1,58 @@
+{%- assign _today = site.time -%}
+<div class="topbar">
+  <div class="wrapper topbar__inner">
+    <p class="topbar__date">
+      <time datetime="{{ _today | date_to_xmlschema }}">{{ _today | date: "%Y.%m.%d" }}</time>
+      <span class="topbar__weekday" data-kr-weekday="{{ _today | date: "%w" }}"></span>
+    </p>
+    <p class="topbar__motto">진로·채용·교육을 읽는 편집 데스크</p>
+    <p class="topbar__sister">
+      <span class="topbar__sister-label">자매 사이트</span>
+      <a href="{{ site.sister_url }}" target="_blank" rel="noopener">{{ site.sister_name }}</a>
+    </p>
+  </div>
+</div>
+
+<header class="masthead" id="site-header">
+  <div class="wrapper masthead__inner">
+    <a class="masthead__brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
+      <span class="masthead__wordmark">JAST MEDIA</span>
+      <span class="masthead__name">{{ site.title }}</span>
+      <span class="masthead__tagline">{{ site.tagline }}</span>
+    </a>
+  </div>
+</header>
+
+<div class="nav-bar" id="nav-bar">
+  <div class="wrapper nav-bar__inner">
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle__bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul class="site-nav__list">
+        <li>
+          <a class="site-nav__link{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}">홈</a>
+        </li>
+        {%- for cat in site.data.categories %}
+        <li>
+          <a class="site-nav__link{% if page.url contains cat.slug %} is-current{% endif %}" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+            <span class="site-nav__no" aria-hidden="true">{{ cat.no }}</span>{{ cat.name }}
+          </a>
+        </li>
+        {%- endfor %}
+        <li>
+          <a class="site-nav__link{% if page.url == '/posts/' %} is-current{% endif %}" href="{{ '/posts/' | relative_url }}">전체 기사</a>
+        </li>
+        <li>
+          <a class="site-nav__link{% if page.url == '/about/' %} is-current{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="nav-bar__edition">VOL. 01 <span aria-hidden="true">·</span> SEOUL</p>
+  </div>
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+</div>

@@ -1,0 +1,30 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": {{ site.title | jsonify }},
+      "alternateName": "JAST MEDIA",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ '/assets/img/og-default.png' | absolute_url | jsonify }},
+        "width": 1200,
+        "height": 630
+      },
+      "description": {{ site.description | jsonify }},
+      "publishingPrinciples": {{ '/disclaimer/' | absolute_url | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "{{ '/' | absolute_url }}#organization" }
+    }
+  ]
+}
+</script>

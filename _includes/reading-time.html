@@ -1,0 +1,4 @@
+{%- assign _plain = include.content | strip_html | strip_newlines | replace: " ", "" -%}
+{%- assign _chars = _plain | size -%}
+{%- assign _min = _chars | divided_by: 480.0 | ceil -%}
+{%- if _min < 1 -%}1{%- else -%}{{ _min }}{%- endif -%}
