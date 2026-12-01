@@ -538,7 +538,7 @@ ul, ol { padding: 0; }
 .article-aside > * { position: sticky; top: 76px; }
 .article-aside .aside-note { top: auto; position: static; margin-top: 26px; }
 
-.toc { border-top: 2px solid var(--ink); padding-top: 10px; }
+.toc { border-top: 2px solid var(--ink); padding: 12px 14px 8px; }
 .toc[hidden] { display: none; }
 .toc__title {
   display: flex; align-items: center; justify-content: space-between;

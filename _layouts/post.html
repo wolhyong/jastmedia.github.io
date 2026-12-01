@@ -31,7 +31,7 @@ layout: default
       <div class="article-head__meta">
         <span class="article-head__byline">{{ site.author.name }}</span>
         <span class="article-head__sep" aria-hidden="true">|</span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
         {%- if page.updated %}
         <span class="article-head__sep" aria-hidden="true">|</span>
         <span>수정 {{ page.updated | date: "%Y.%m.%d" }}</span>
