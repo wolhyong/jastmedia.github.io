@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- assign _cat = page.category -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+{%- assign _posts = site.categories[_cat] -%}
+{%- if _posts == nil -%}
+  {%- assign _posts = site.posts | slice: 0, 0 -%}
+{%- endif -%}
+
+<section class="section-hero section-hero--{{ _cat }}">
+  <div class="wrapper section-hero__inner">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="{{ '/' | relative_url }}">홈</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ _catmeta.name }}</span>
+    </nav>
+    <p class="section-hero__no">SECTION {{ _catmeta.no }}</p>
+    <h1 class="section-hero__title">{{ _catmeta.name }}</h1>
+    <p class="section-hero__headline">{{ _catmeta.headline }}</p>
+    <p class="section-hero__desc">{{ page.description | default: _catmeta.desc }}</p>
+    <p class="section-hero__count">기사 {{ _posts.size }}편</p>
+  </div>
+</section>
+
+<section class="archive">
+  <div class="wrapper">
+    {%- if _posts.size > 0 %}
+    <ol class="archive-list">
+      {%- for post in _posts %}
+        {% include post-row.html post=post %}
+      {%- endfor %}
+    </ol>
+    {%- else %}
+    <div class="empty-state">
+      <p class="empty-state__title">이 섹션의 첫 기사를 준비하고 있습니다.</p>
+      <p class="empty-state__body">{{ _catmeta.desc }}</p>
+      <p class="empty-state__body">새 기사가 발행되면 이 페이지와 홈의 섹션 목록에 함께 표시됩니다.</p>
+    </div>
+    {%- endif %}
+
+    {% include ad.html slot="category" %}
+
+    <nav class="section-cross" aria-label="다른 섹션">
+      <p class="section-cross__title">다른 섹션</p>
+      <ul class="section-cross__list">
+        {%- for cat in site.data.categories %}
+          {%- if cat.slug != _cat %}
+          <li>
+            <a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+              <span class="section-cross__no">{{ cat.no }}</span>
+              <span class="section-cross__name">{{ cat.name }}</span>
+              <span class="section-cross__headline">{{ cat.headline }}</span>
+            </a>
+          </li>
+          {%- endif %}
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>

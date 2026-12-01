@@ -1,0 +1,89 @@
+# ─────────────────────────────────────────────
+#  자스트미디어 — Jekyll config (Cloudflare Pages 빌드)
+#  GitHub Pages 는 켜지 않습니다. 배포는 Cloudflare Pages(jastmedia)만 사용합니다.
+# ─────────────────────────────────────────────
+
+title: "자스트미디어"
+tagline: "진로·채용·교육을 읽는 편집 데스크"
+description: "정책·제도 브리핑, 채용·산업 동향, 진학·교육 뉴스, 커리어 리포트. 자스트미디어는 공식 자료를 기준으로 진로와 일의 변화를 정리하는 뉴스·미디어입니다."
+lang: ko-KR
+timezone: Asia/Seoul
+
+url: "https://jastmedia.pages.dev"
+baseurl: ""
+
+author:
+  name: "자스트미디어 편집부"
+
+# ── 자매 사이트 ───────────────────────────────
+# 1:1 진로상담은 자매 사이트(자스트 진로상담)에서 안내합니다.
+sister_name: "자스트 진로상담"
+sister_url: "https://jast-career.pages.dev/"
+
+# ── Google 검색·분석 ──────────────────────────
+google_site_verification: "6qLVvJxlCK6YUlrXPmv8B804b09exkynedu4zOR9kDc"
+ga_measurement_id: ""
+
+# ── Google AdSense (확장 대비, 미설정 시 비렌더링) ──
+# adsense_client 예: "ca-pub-1234567890123456"
+# 비워 두면 광고 슬롯의 마크업·여백이 전혀 출력되지 않습니다(CLS 방지).
+adsense_client: ""
+adsense_slots:
+  home: ""
+  post_top: ""
+  post_bottom: ""
+  category: ""
+
+# ── 빌드 설정 ─────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: "1..3"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+
+permalink: /posts/:title/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  posts_limit: 30
+
+show_excerpts: false
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      image:
+        path: "/assets/img/og-default.png"
+        width: 1200
+        height: 630
+        alt: "자스트미디어 — 진로·채용·교육을 읽는 편집 데스크"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+      image:
+        path: "/assets/img/og-default.png"
+        width: 1200
+        height: 630
+        alt: "자스트미디어 — 진로·채용·교육을 읽는 편집 데스크"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .jekyll-cache
+  - scripts

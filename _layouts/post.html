@@ -1,0 +1,120 @@
+---
+layout: default
+---
+{%- assign _cat = page.categories | first -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+<article class="article">
+  <header class="article-head">
+    <div class="wrapper article-head__inner">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="{{ '/' | relative_url }}">홈</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        {%- if _catmeta -%}
+        <a href="{{ '/category/' | append: _cat | append: '/' | relative_url }}">{{ _catmeta.name }}</a>
+        {%- else -%}
+        <span>{{ _cat }}</span>
+        {%- endif -%}
+      </nav>
+
+      <p class="article-head__kicker">
+        <span class="flag flag--{{ _cat }}">{{ _catmeta.name | default: _cat }}</span>
+        <span class="article-head__kicker-sep" aria-hidden="true">·</span>
+        <span class="article-head__kicker-label">{{ page.kicker | default: "기사" }}</span>
+      </p>
+
+      <h1 class="article-head__title">{{ page.title }}</h1>
+
+      {%- if page.description %}
+      <p class="article-head__dek">{{ page.description }}</p>
+      {%- endif %}
+
+      <div class="article-head__meta">
+        <span class="article-head__byline">{{ site.author.name }}</span>
+        <span class="article-head__sep" aria-hidden="true">|</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
+        {%- if page.updated %}
+        <span class="article-head__sep" aria-hidden="true">|</span>
+        <span>수정 {{ page.updated | date: "%Y.%m.%d" }}</span>
+        {%- endif %}
+        <span class="article-head__sep" aria-hidden="true">|</span>
+        <span>읽기 {% include reading-time.html content=page.content %}분</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrapper article-grid">
+    <aside class="article-aside" aria-label="기사 보조 정보">
+      <nav class="toc" id="post-toc" aria-label="목차" hidden>
+        <p class="toc__title" data-toc-toggle role="button" tabindex="0" aria-expanded="true">
+          <span>이 기사 목차</span>
+          <span class="toc__caret" aria-hidden="true"></span>
+        </p>
+        <ol class="toc__list" id="post-toc-list"></ol>
+      </nav>
+
+      <div class="aside-note">
+        <p class="aside-note__title">자료 기준</p>
+        <p class="aside-note__body">{{ page.source_note | default: "작성 시점에 공개된 공식 자료를 기준으로 정리했습니다. 제도와 기준은 바뀔 수 있습니다." }}</p>
+      </div>
+    </aside>
+
+    <div class="article-body">
+      {% include keypoints.html %}
+      {% include ad.html slot="post_top" %}
+
+      <div class="prose" id="post-content">
+        {{ content }}
+      </div>
+
+      {% include ad.html slot="post_bottom" %}
+
+      {%- if page.tags %}
+      <p class="article-tags">
+        {%- for tag in page.tags %}<span class="article-tags__tag">#{{ tag }}</span>{% endfor -%}
+      </p>
+      {%- endif %}
+
+      <div class="article-principles">
+        <p class="article-principles__title">편집 원칙</p>
+        <p>이 기사는 공개된 공식 자료와 제도 원문을 확인해 작성했습니다. 과장이나 보장 표현을 쓰지 않으며, 제도 기준과 금액은 작성 시점의 것이므로 신청 전 해당 기관의 최신 공고를 확인하시기 바랍니다. 오류를 발견하시면 <a href="{{ '/disclaimer/' | relative_url }}">편집 원칙 및 이용안내</a>를 참고해 주세요.</p>
+      </div>
+
+      {%- assign _related = site.categories[_cat] -%}
+      {%- assign _rel_count = 0 -%}
+      {%- for post in _related -%}
+        {%- if post.url != page.url -%}{%- assign _rel_count = _rel_count | plus: 1 -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if _rel_count > 0 %}
+      <section class="related" aria-label="같은 섹션의 기사">
+        <h2 class="related__title">같은 섹션의 기사</h2>
+        <div class="related__grid">
+          {%- assign _shown = 0 -%}
+          {%- for post in _related -%}
+            {%- if post.url != page.url and _shown < 3 -%}
+              {% include post-card.html post=post %}
+              {%- assign _shown = _shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor %}
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.previous or page.next %}
+      <nav class="post-nav" aria-label="이전 기사와 다음 기사">
+        {%- if page.previous %}
+        <a class="post-nav__item" href="{{ page.previous.url | relative_url }}">
+          <span class="post-nav__label">이전 기사</span>
+          <strong>{{ page.previous.title }}</strong>
+        </a>
+        {%- endif %}
+        {%- if page.next %}
+        <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+          <span class="post-nav__label">다음 기사</span>
+          <strong>{{ page.next.title }}</strong>
+        </a>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+    </div>
+  </div>
+</article>

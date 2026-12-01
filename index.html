@@ -1,13 +1,180 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Title</title>
-    <link rel="stylesheet" href="#">
-<head>
-<body>
-    <h1>title</h1>
-</body>
-</html>
+---
+layout: default
+title: "진로·채용·교육을 읽는 편집 데스크"
+description: "정책·제도 브리핑, 채용·산업 동향, 진학·교육 뉴스, 커리어 리포트. 자스트미디어는 공식 자료를 기준으로 진로와 일의 변화를 정리하는 뉴스·미디어입니다."
+body_class: "home"
+---
+{%- assign lead = site.posts.first -%}
+{%- assign lead_cat = lead.categories | first -%}
+{%- assign lead_meta = site.data.categories | where: "slug", lead_cat | first -%}
+
+{% include schema-site.html %}
+
+<section class="front">
+  <div class="wrapper front__inner">
+    <p class="front__dateline">
+      <span>{{ site.time | date: "%Y년 %m월 %d일" }}</span>
+      <span class="front__dateline-sep" aria-hidden="true">·</span>
+      <span>제 01 호</span>
+      <span class="front__dateline-sep" aria-hidden="true">·</span>
+      <span>진로·채용·교육</span>
+    </p>
+
+    <div class="front__grid">
+      {%- if lead %}
+      <article class="lead">
+        <p class="lead__kicker">
+          <span class="flag flag--{{ lead_cat }}">{{ lead_meta.name }}</span>
+          <span class="lead__kicker-label">리드 기사</span>
+        </p>
+        <h1 class="lead__title">
+          <a href="{{ lead.url | relative_url }}">{{ lead.title }}</a>
+        </h1>
+        <p class="lead__dek">{{ lead.description }}</p>
+        <p class="lead__meta">
+          <span>{{ site.author.name }}</span>
+          <span class="lead__meta-sep" aria-hidden="true">|</span>
+          <time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%Y.%m.%d" }}</time>
+          <span class="lead__meta-sep" aria-hidden="true">|</span>
+          <span>읽기 {% include reading-time.html content=lead.content %}분</span>
+        </p>
+        <p class="lead__more">
+          <a class="text-link" href="{{ lead.url | relative_url }}">기사 읽기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </p>
+      </article>
+      {%- endif %}
+
+      <aside class="front-side">
+        <section class="briefs" aria-label="최신 기사">
+          <h2 class="briefs__title">최신 브리핑</h2>
+          {%- if site.posts.size > 1 %}
+          <ol class="briefs__list">
+            {%- for post in site.posts offset: 1 limit: 5 %}
+            {%- assign _c = post.categories | first -%}
+            {%- assign _cm = site.data.categories | where: "slug", _c | first -%}
+            <li class="brief">
+              <a class="brief__link" href="{{ post.url | relative_url }}">
+                <span class="brief__date">{{ post.date | date: "%m.%d" }}</span>
+                <span class="brief__body">
+                  <span class="brief__kicker">{{ _cm.name | default: _c }}</span>
+                  <span class="brief__title">{{ post.title }}</span>
+                </span>
+              </a>
+            </li>
+            {%- endfor %}
+          </ol>
+          {%- else %}
+          <p class="briefs__empty">다음 기사를 준비하고 있습니다.</p>
+          {%- endif %}
+          <a class="briefs__more" href="{{ '/posts/' | relative_url }}">전체 기사 보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <section class="desk" aria-label="편집 데스크 노트">
+          <h2 class="desk__title">데스크 노트</h2>
+          <ul class="desk__list">
+            {%- for note in site.data.desk limit: 3 %}
+            <li class="desk-note">
+              <p class="desk-note__meta"><span class="desk-note__label">{{ note.label }}</span> {{ note.date }}</p>
+              <p class="desk-note__title"><a href="{{ note.url | relative_url }}">{{ note.title }}</a></p>
+              <p class="desk-note__body">{{ note.body }}</p>
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% include ad.html slot="home" %}
+
+<section class="sections-band">
+  <div class="wrapper">
+    <header class="sections-band__head">
+      <p class="sections-band__eyebrow">SECTIONS</p>
+      <h2 class="sections-band__title">네 개의 섹션으로 읽는 진로</h2>
+      <p class="sections-band__desc">정책이 바뀌면 준비가 바뀌고, 채용의 언어가 바뀌면 서류가 바뀝니다. 섹션별로 기준과 사례를 나눠 정리합니다.</p>
+    </header>
+
+    <div class="sections-band__grid">
+      {%- for cat in site.data.categories %}
+      {%- assign _posts = site.categories[cat.slug] -%}
+      <section class="sec-card sec-card--{{ cat.slug }}">
+        <p class="sec-card__no">{{ cat.no }}</p>
+        <h3 class="sec-card__name"><a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></h3>
+        <p class="sec-card__headline">{{ cat.headline }}</p>
+        <p class="sec-card__desc">{{ cat.desc }}</p>
+        <p class="sec-card__count">
+          {%- if _posts and _posts.size > 0 -%}
+          기사 {{ _posts.size }}편
+          {%- else -%}
+          첫 기사 준비 중
+          {%- endif -%}
+        </p>
+        {%- if _posts and _posts.size > 0 %}
+        <ul class="sec-card__list">
+          {%- for post in _posts limit: 2 %}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <a class="sec-card__more" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">섹션 열기
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="wrapper sources__inner">
+    <div class="sources__intro">
+      <p class="sources__eyebrow">DESK SOURCES</p>
+      <h2 class="sources__title">편집부가 먼저 확인하는 자료</h2>
+      <p class="sources__desc">제도와 채용의 기준은 기사가 아니라 원문에 있습니다. 자스트미디어는 아래 공식 자료를 먼저 확인하고, 확인한 내용과 해석을 구분해 씁니다.</p>
+    </div>
+    <ul class="sources__list">
+      <li>
+        <a href="https://www.work24.go.kr/" target="_blank" rel="noopener">
+          <span class="sources__name">고용24</span>
+          <span class="sources__org">고용노동부·한국고용정보원</span>
+          <span class="sources__what">취업지원 제도 신청, 국민내일배움카드, 구인정보</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.work24.go.kr/wk/a/b/1200/retriveWkMain.do" target="_blank" rel="noopener">
+          <span class="sources__name">워크넷</span>
+          <span class="sources__org">한국고용정보원</span>
+          <span class="sources__what">직업정보, 구인·구직 정보, 직업심리검사</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.ncs.go.kr/" target="_blank" rel="noopener">
+          <span class="sources__name">NCS 국가직무능력표준</span>
+          <span class="sources__org">고용노동부·한국산업인력공단</span>
+          <span class="sources__what">직무기술서, 능력단위, 채용·훈련 기준</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">
+          <span class="sources__name">고용노동부</span>
+          <span class="sources__org">정책·보도자료·고시</span>
+          <span class="sources__what">제도 개정, 시행일, 지원 기준의 원문</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrapper closing__inner">
+    <p class="closing__eyebrow">ABOUT THIS DESK</p>
+    <p class="closing__text">자스트미디어는 진로·채용·교육 분야의 변화를 공식 자료와 현장의 언어로 정리하는 뉴스·미디어입니다. 개별 상황의 상담이 필요하다면 자매 사이트 <a href="{{ site.sister_url }}" target="_blank" rel="noopener">{{ site.sister_name }}</a>에서 이어서 안내합니다.</p>
+    <a class="btn btn--line btn--sm" href="{{ '/about/' | relative_url }}">자스트미디어 소개</a>
+  </div>
+</section>

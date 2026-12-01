@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="page">
+  <header class="page-head">
+    <div class="wrapper page-head__inner">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="{{ '/' | relative_url }}">홈</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title }}</span>
+      </nav>
+      {%- if page.eyebrow %}<p class="page-head__eyebrow">{{ page.eyebrow }}</p>{% endif -%}
+      <h1 class="page-head__title">{{ page.title }}</h1>
+      {%- if page.description %}<p class="page-head__dek">{{ page.description }}</p>{% endif -%}
+    </div>
+  </header>
+
+  <div class="wrapper page__body">
+    <div class="prose prose--page">
+      {{ content }}
+    </div>
+  </div>
+</article>

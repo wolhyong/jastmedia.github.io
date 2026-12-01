@@ -1,0 +1,37 @@
+{%- assign _cat = page.categories | first -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "articleSection": {{ _catmeta.name | default: _cat | jsonify }},
+  {%- if page.tags %}
+  "keywords": {{ page.tags | join: ", " | jsonify }},
+  {%- endif %}
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  },
+  "author": {
+    "@type": "Organization",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ '/assets/img/og-default.png' | absolute_url | jsonify }}
+    }
+  },
+  "image": [{{ '/assets/img/og-default.png' | absolute_url | jsonify }}]
+}
+</script>
