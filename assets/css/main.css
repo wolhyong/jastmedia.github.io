@@ -1082,8 +1082,9 @@ ul, ol { padding: 0; }
   .prose { font-size: 1rem; line-height: 1.9; }
   .prose h2 { font-size: 1.32rem; margin-top: 2.2em; }
   .prose h3 { font-size: 1.08rem; }
-  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: .82rem; }
-  .prose thead th, .prose td { padding: 8px 9px; }
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: .78rem; }
+  .prose thead th, .prose td { padding: 7px 7px; word-break: keep-all; }
+  .prose thead th:first-child, .prose td:first-child { white-space: nowrap; }
   .keypoints { padding: 20px 18px 18px; }
   .keypoints__list li { font-size: .86rem; }
   .related__grid { grid-template-columns: 1fr; }
