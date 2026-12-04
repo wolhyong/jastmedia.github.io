@@ -1084,7 +1084,6 @@ ul, ol { padding: 0; }
   .prose h3 { font-size: 1.08rem; }
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: .78rem; }
   .prose thead th, .prose td { padding: 7px 7px; word-break: keep-all; text-wrap: balance; }
-  .prose thead th:first-child, .prose td:first-child { white-space: nowrap; }
   .keypoints { padding: 20px 18px 18px; }
   .keypoints__list li { font-size: .86rem; }
   .related__grid { grid-template-columns: 1fr; }
